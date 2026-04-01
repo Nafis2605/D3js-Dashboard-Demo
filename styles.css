@@ -1,0 +1,720 @@
+/* ============================================
+   Favorite Fruits Survey - Dashboard Styles
+   Professional 3-chart D3 visualization
+   ============================================ */
+
+/* Reset default browser margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================================
+   BODY & OVERALL LAYOUT
+   =========================================== */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+}
+
+/* ===========================================
+   DASHBOARD GRID LAYOUT
+   =========================================== */
+
+.dashboard {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+/* ===========================================
+   DASHBOARD HEADER
+   =========================================== */
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 8px;
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* Top card spans full width */
+.card-top {
+    grid-column: 1;
+}
+
+/* Bottom row with two-column grid */
+.dashboard-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+/* Bottom-left card takes left column */
+.card-bottom-left {
+    grid-column: 1;
+}
+
+/* Bottom-right card takes right column */
+.card-bottom-right {
+    grid-column: 2;
+}
+
+/* ===========================================
+   CARD STYLING
+   =========================================== */
+
+.card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    padding: 32px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Subtle lift effect on hover */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+/* Make top card visually dominant */
+.card-top {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.card-top:hover {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ===========================================
+   CARD HEADER
+   =========================================== */
+
+.card-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.card-top .card-title {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: #999;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+}
+
+/* ===========================================
+   CONTROLS & BUTTONS
+   =========================================== */
+
+.controls {
+    margin: 20px 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #f5f5f5;
+    min-height: 54px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Sort button styling - pill-shaped, mutually exclusive */
+.sort-button {
+    background: #e8e8e8;
+    color: #666;
+    border: 2px solid #d0d0d0;
+    padding: 11px 22px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sort-button:hover:not(.active) {
+    background: #d8d8d8;
+    border-color: #b0b0b0;
+    transform: scale(1.02);
+}
+
+.sort-button.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.45);
+    transform: scale(1.05);
+}
+
+.sort-button.active:hover {
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.55);
+}
+
+/* Toggle button styling - distinct from sort buttons */
+.toggle-button {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(245, 87, 108, 0.35);
+}
+
+.toggle-button:hover {
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.45);
+    transform: scale(1.02);
+}
+
+.toggle-button.active {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.4);
+    transform: scale(1.05);
+}
+
+/* ===========================================
+   CHART CONTAINERS
+   =========================================== */
+
+.chart-wrapper {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid #e8e8e8;
+    margin-top: 20px;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Smaller chart wrapper for donut and bubble charts */
+.chart-wrapper-small {
+    min-height: 440px;
+}
+
+/* Chart container - D3 SVG renders here */
+#chart, #donutChart, #bubbleChart {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+}
+
+.chart-wrapper-small #donutChart,
+.chart-wrapper-small #bubbleChart {
+    min-height: 390px;
+}
+
+/* SVG styling */
+#chart svg, #donutChart svg, #bubbleChart svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: white;
+    border-radius: 8px;
+}
+
+/* ===========================================
+   D3 CHART ELEMENTS
+   =========================================== */
+
+/* Axes styling */
+.x-axis, .y-axis {
+    font-size: 12px;
+}
+
+.x-axis line, .y-axis line {
+    stroke: #ccc;
+    stroke-width: 1;
+}
+
+.axis-label {
+    fill: #333;
+    font-weight: bold;
+}
+
+/* Bar styling */
+.bar {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.bar:hover {
+    opacity: 0.8;
+}
+
+/* Bar value label styling */
+.bar-label {
+    pointer-events: none;
+    fill: #333;
+    font-size: 14px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+/* Gridlines styling */
+.gridlines line {
+    stroke: #e8e8e8;
+    stroke-width: 1;
+    opacity: 0.7;
+}
+
+/* ===========================================
+   TOOLTIP STYLING
+   =========================================== */
+
+.tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.tooltip.visible {
+    opacity: 1;
+}
+
+.tooltip-fruit {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.tooltip-votes {
+    display: block;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* ===========================================
+   ANNOTATION
+   =========================================== */
+
+.annotation {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #f0f4ff 0%, #f5f0ff 100%);
+    border-left: 4px solid #667eea;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ===========================================
+   BUBBLE CHART STYLING
+   =========================================== */
+
+/* Bubble circle group */
+.bubble-circle {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+/* Individual bubble (circle element) */
+.bubble {
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.bubble-circle:hover .bubble {
+    filter: brightness(1.1);
+}
+
+/* Bubble label (fruit name inside circle) */
+.bubble-label {
+    transition: opacity 0.3s ease, font-size 0.3s ease;
+    pointer-events: none;
+}
+
+.bubble-emoji {
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN - Tablets (1024px and below)
+   =========================================== */
+
+@media (max-width: 1024px) {
+    .dashboard {
+        gap: 28px;
+    }
+    
+    .dashboard-title {
+        font-size: 32px;
+    }
+    
+    .dashboard-subtitle {
+        font-size: 15px;
+    }
+    
+    .dashboard-row {
+        gap: 28px;
+    }
+    
+    .card {
+        padding: 28px;
+    }
+    
+    .card-title {
+        font-size: 20px;
+    }
+    
+    .chart-wrapper {
+        min-height: 420px;
+        padding: 24px;
+    }
+    
+    .chart-wrapper-small {
+        min-height: 400px;
+    }
+    
+    #chart, #donutChart, #bubbleChart {
+        min-height: 380px;
+    }
+}
+
+/* Gridlines styling */
+.gridlines line {
+    stroke: #e8e8e8;
+    stroke-width: 1;
+    opacity: 0.7;
+}
+
+/* ===========================================
+   TOOLTIP STYLING
+   =========================================== */
+
+.tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+}
+
+.tooltip.visible {
+    opacity: 1;
+}
+
+.tooltip-fruit {
+    display: block;
+    font-weight: bold;
+}
+
+.tooltip-votes {
+    display: block;
+    font-size: 11px;
+}
+
+/* ===========================================
+   ANNOTATION
+   =========================================== */
+
+.annotation {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f0f4ff;
+    border-left: 4px solid #667eea;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ===========================================
+   BUBBLE CHART STYLING
+   =========================================== */
+
+/* Bubble circle group */
+.bubble-circle {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+/* Individual bubble (circle element) */
+.bubble {
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.bubble-circle:hover .bubble {
+    filter: brightness(1.1);
+}
+
+/* Bubble label (fruit name inside circle) */
+.bubble-label {
+    transition: opacity 0.3s ease, font-size 0.3s ease;
+    pointer-events: none;
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN - Tablets (1024px and below)
+   =========================================== */
+
+@media (max-width: 1024px) {
+    .dashboard {
+        gap: 28px;
+    }
+    
+    .dashboard-title {
+        font-size: 32px;
+    }
+    
+    .dashboard-subtitle {
+        font-size: 15px;
+    }
+    
+    .dashboard-row {
+        gap: 28px;
+    }
+    
+    .card {
+        padding: 28px;
+    }
+    
+    .card-title {
+        font-size: 20px;
+    }
+    
+    .chart-wrapper {
+        min-height: 420px;
+        padding: 24px;
+    }
+    
+    .chart-wrapper-small {
+        min-height: 400px;
+    }
+    
+    #chart, #donutChart, #bubbleChart {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px;
+    }
+    
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .dashboard-title {
+        font-size: 28px;
+    }
+    
+    .dashboard-subtitle {
+        font-size: 14px;
+    }
+    
+    /* Stack bottom cards vertically on smaller screens */
+    .dashboard-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .card-top, .card-bottom-left, .card-bottom-right {
+        grid-column: 1;
+    }
+    
+    .card {
+        padding: 24px;
+        border-radius: 12px;
+    }
+    
+    .card-header {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+    }
+    
+    .card-title {
+        font-size: 18px;
+    }
+    
+    .card-subtitle {
+        font-size: 13px;
+    }
+    
+    .controls {
+        margin: 16px 0;
+        padding: 14px 0;
+        gap: 10px;
+        min-height: auto;
+    }
+    
+    .sort-button, .toggle-button {
+        padding: 9px 18px;
+        font-size: 12px;
+    }
+    
+    .chart-wrapper {
+        min-height: 360px;
+        padding: 20px;
+        margin-top: 16px;
+    }
+    
+    .chart-wrapper-small {
+        min-height: 360px;
+    }
+    
+    #chart, #donutChart, #bubbleChart {
+        min-height: 320px;
+    }
+    
+    .chart-wrapper-small #donutChart,
+    .chart-wrapper-small #bubbleChart {
+        min-height: 320px;
+    }
+    
+    .annotation {
+        margin-top: 16px;
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+    
+    .dashboard {
+        gap: 16px;
+    }
+    
+    .dashboard-title {
+        font-size: 22px;
+    }
+    
+    .dashboard-subtitle {
+        font-size: 12px;
+    }
+    
+    .card {
+        padding: 16px;
+    }
+    
+    .card-header {
+        margin-bottom: 12px;
+    }
+    
+    .card-title {
+        font-size: 16px;
+    }
+    
+    .card-subtitle {
+        font-size: 12px;
+    }
+    
+    .controls {
+        margin: 12px 0;
+        gap: 8px;
+    }
+    
+    .sort-button, .toggle-button {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+    
+    .chart-wrapper {
+        min-height: 300px;
+        padding: 12px;
+    }
+    
+    .chart-wrapper-small {
+        min-height: 320px;
+    }
+    
+    #chart, #donutChart, #bubbleChart {
+        min-height: 260px;
+    }
+    
+    .chart-wrapper-small #donutChart,
+    .chart-wrapper-small #bubbleChart {
+        min-height: 280px;
+    }
+}

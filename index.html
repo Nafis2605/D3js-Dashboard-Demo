@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite Fruits Survey - D3 Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Load D3 v7 from CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <!-- Main dashboard container -->
+    <div class="dashboard">
+        
+        <!-- ===== DASHBOARD HEADER ===== -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Fruit Survey Dashboard</h1>
+            <p class="dashboard-subtitle">Three coordinated views of the same survey data</p>
+        </div>
+        
+        <!-- ===== CARD 1: BAR CHART (Full Width) ===== -->
+        <div class="card card-top">
+            
+            <!-- Card header -->
+            <div class="card-header">
+                <h2 class="card-title">Survey Results</h2>
+                <p class="card-subtitle">Total votes by fruit (interactive bar chart)</p>
+            </div>
+            
+            <!-- Controls section - holds interactive buttons -->
+            <div class="controls" id="controls">
+                <!-- Sort buttons - mutually exclusive -->
+                <button id="sortByNameBtn" class="sort-button active">Sort by Name</button>
+                <button id="sortByVotesBtn" class="sort-button">Sort by Votes</button>
+                <!-- Toggle button - shows/hides top 4 -->
+                <button id="showTop4Btn" class="toggle-button">Show Top 4</button>
+            </div>
+            
+            <!-- Chart container -->
+            <div class="chart-wrapper">
+                <div id="chart">
+                    <!-- D3 bar chart will be created inside this div -->
+                </div>
+            </div>
+            
+            <!-- Annotation -->
+            <div class="annotation">
+                💡 Hover over any fruit to highlight it across all three charts
+            </div>
+            
+        </div>
+        <!-- end card 1 -->
+        
+        <!-- ===== BOTTOM ROW: Two cards side by side ===== -->
+        <div class="dashboard-row">
+            
+            <!-- ===== CARD 2: DONUT CHART (Left, 50%) ===== -->
+            <div class="card card-bottom-left">
+                
+                <!-- Card header -->
+                <div class="card-header">
+                    <h2 class="card-title">Market Share</h2>
+                    <p class="card-subtitle">Percentage distribution</p>
+                </div>
+                
+                <!-- Chart container -->
+                <div class="chart-wrapper chart-wrapper-small">
+                    <div id="donutChart">
+                        <!-- D3 donut chart will be created here -->
+                    </div>
+                </div>
+                
+            </div>
+            <!-- end card 2 -->
+            
+            <!-- ===== CARD 3: BUBBLE CHART (Right, 50%) ===== -->
+            <div class="card card-bottom-right">
+                
+                <!-- Card header -->
+                <div class="card-header">
+                    <h2 class="card-title">Visual Comparison</h2>
+                    <p class="card-subtitle">Packed bubble chart by votes</p>
+                </div>
+                
+                <!-- Chart container -->
+                <div class="chart-wrapper chart-wrapper-small">
+                    <div id="bubbleChart">
+                        <!-- D3 bubble chart will be created here -->
+                    </div>
+                </div>
+                
+            </div>
+            <!-- end card 3 -->
+            
+        </div>
+        <!-- end dashboard row -->
+        
+    </div>
+    <!-- end dashboard -->
+    
+    <!-- Load our JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
